@@ -1,0 +1,19 @@
+# 빌드 결과
+.gradle/
+.kotlin/
+build/
+dist/
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.apk
+*.exe
+livecaption-ke/android/app/libs/
+
+# 비밀 정보: 절대 올리지 않음
+*.jks
+*.keystore
+keystore.properties
+.env
+secrets.properties

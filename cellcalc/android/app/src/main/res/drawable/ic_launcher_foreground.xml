@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 계산기 몸체 + 엑셀 셀 격자 모양 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- 몸체 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,30h32a4,4 0,0 1,4 4v40a4,4 0,0 1,-4 4h-32a4,4 0,0 1,-4 -4v-40a4,4 0,0 1,4 -4z" />
+    <!-- 화면 -->
+    <path
+        android:fillColor="#1E7145"
+        android:pathData="M40,35h28v10h-28z" />
+    <!-- = 기호 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,38h10v1.6h-10zM55,41h10v1.6h-10z" />
+    <!-- 버튼 격자 3x3 -->
+    <path
+        android:fillColor="#1E7145"
+        android:pathData="M40,49h7v6h-7zM50.5,49h7v6h-7zM61,49h7v6h-7zM40,58h7v6h-7zM50.5,58h7v6h-7zM61,58h7v6h-7zM40,67h7v6h-7zM50.5,67h7v6h-7z" />
+    <path
+        android:fillColor="#E67E22"
+        android:pathData="M61,67h7v6h-7z" />
+</vector>

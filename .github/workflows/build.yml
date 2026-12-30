@@ -1,0 +1,42 @@
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: livecaption-ke, tasks: "assembleRelease" }
+          - { app: cellcalc, tasks: "testDebugUnitTest assembleRelease" }
+          - { app: twinfile, tasks: "testDebugUnitTest assembleRelease" }
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew ${{ matrix.tasks }} --no-daemon
+        working-directory: ${{ matrix.app }}/android
+      # 서명 키가 없는 시험용 빌드이므로 휴대폰에 깔린 앱 위에 업데이트로 설치되지 않는다
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-android-test
+          path: ${{ matrix.app }}/android/app/build/outputs/apk/release/*.apk
+
+  livecaption-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File build.ps1
+        working-directory: livecaption-ke/windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: livecaption-ke-windows
+          path: livecaption-ke/windows/dist/*.exe
